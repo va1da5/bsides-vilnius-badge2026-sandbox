@@ -1,4 +1,6 @@
-# Badge game sandbox
+# Badge Game Sandbox
+
+> **Disclaimer**: This was mostly made with Claude Code.
 
 Simulator of the BSides Vilnius 2026 badge, for trying out game ideas before writing them in C.
 
