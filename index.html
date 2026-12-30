@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BSides Vilnius 2026 Badge Simulator</title>
+  </head>
+  <body>
+    <main>
+      <div id="board">
+        <!-- Coordinates below are pixels of badge.jpg (as 1848 px wide); the scale makes the LCD area 320x240. -->
+        <svg width="648" height="738" viewBox="0 0 648 738" aria-hidden="true">
+          <g transform="scale(.3738) translate(-40 -20)">
+          <path class="pcb" d="M905 35 1755 525V1505L905 1975 55 1505V525Z" />
+          <path class="copper" d="M905 45V390M65 530 370 483M1745 530 1440 483M65 530 190 880M1745 530 1635 870M250 1045 365 1330M1572 1045 1457 1330M65 1500 365 1330 480 1150M1745 1500 1457 1330 1350 1150M365 1330H1457M365 1330 905 1965 1457 1330" />
+          <g class="slot"><path d="m240 485 14 24M285 560l14 24M90 573l14 24M136 648l14 24M1578 485l-14 24M1533 560l-14 24M1728 573l-14 24M1682 648l-14 24" /></g>
+          <g class="leds left">
+          <g transform="translate(225 593)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led0" class="led" r="13" /></g>
+          <g transform="translate(225 659.5)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led1" class="led" r="13" /></g>
+          <g transform="translate(225 726)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led2" class="led" r="13" /></g>
+          <g transform="translate(225 792.5)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led3" class="led" r="13" /></g>
+          <g transform="translate(225 859)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led4" class="led" r="13" /></g>
+          <g transform="translate(225 925.5)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led5" class="led" r="13" /></g>
+          <g transform="translate(225 992)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led6" class="led" r="13" /></g>
+          </g>
+          <g class="leds right">
+          <g transform="translate(1597 992)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led7" class="led" r="13" /></g>
+          <g transform="translate(1597 925.5)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led8" class="led" r="13" /></g>
+          <g transform="translate(1597 859)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led9" class="led" r="13" /></g>
+          <g transform="translate(1597 792.5)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led10" class="led" r="13" /></g>
+          <g transform="translate(1597 726)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led11" class="led" r="13" /></g>
+          <g transform="translate(1597 659.5)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led12" class="led" r="13" /></g>
+          <g transform="translate(1597 593)"><path class="copper" d="M-24-12v-12h12M12-24h12v12M24 12v12h-12M-12 24h-12v-12" /><rect class="package" x="-17" y="-17" width="34" height="34" rx="3" /><circle id="led13" class="led" r="13" /></g>
+          </g>
+          <rect class="bezel" x="380" y="432" width="1042" height="712" rx="6" />
+          <rect class="flex" x="392" y="575" width="66" height="435" />
+          <rect class="glass" x="458" y="444" width="66" height="688" />
+          <text class="logo" x="910" y="1532">BSIDES</text>
+          <path class="copper" d="M890 1455v-30h30v-18l12-14 12 14v18h26v-34l10-22 10 22v14h20v-28l8-26 8 26v28h18v20h22v-44l4-22 4 22v44h36v30" />
+          <text class="script" x="1010" y="1592">Vilnius</text>
+          <g class="pads"><circle cx="860" cy="1783" r="15" /><circle cx="860" cy="1832" r="15" /><circle cx="910" cy="1783" r="15" /><circle cx="910" cy="1832" r="15" /><circle cx="960" cy="1783" r="15" /><circle cx="960" cy="1832" r="15" /></g>
+          </g>
+        </svg>
+        <canvas id="lcd" width="320" height="240" role="img" aria-label="Badge LCD"></canvas>
+        <div id="buttons">
+          <button type="button" tabindex="-1" aria-label="Menu" title="MENU (Esc or M)"></button>
+          <button type="button" tabindex="-1" aria-label="Up" title="UP (arrow up)"></button>
+          <button type="button" tabindex="-1" aria-label="Down" title="DOWN (arrow down)"></button>
+          <button type="button" tabindex="-1" aria-label="Left" title="LEFT (arrow left)"></button>
+          <button type="button" tabindex="-1" aria-label="Right" title="RIGHT (arrow right)"></button>
+        </div>
+      </div>
+      <aside>
+        <p id="stats"></p>
+        <p id="sensor"></p>
+        <dl>
+          <dt><kbd>Esc</kbd> <kbd>M</kbd></dt><dd>MENU</dd>
+          <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Buttons</dd>
+          <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Tilt 15°</dd>
+          <dt>Drag the board</dt><dd>Tilt up to 45°</dd>
+        </dl>
+        <details id="hardware" open>
+        <summary>Hardware</summary>
+        <fieldset id="air">
+          <legend>Air sensor</legend>
+          <label>Temperature, °C <input id="temperature" type="range" min="-10" max="40" step="0.1" value="22.4" /></label>
+          <label>Humidity, % <input id="humidity" type="range" min="0" max="100" step="1" value="45" /></label>
+          <label><input id="air-ok" type="checkbox" checked /> Answers</label>
+        </fieldset>
+        <fieldset>
+          <legend>Battery</legend>
+          <label>Voltage, mV <input id="battery" type="range" min="3300" max="4200" step="10" value="3900" /></label>
+          <label><input id="charging" type="checkbox" /> Charging</label>
+        </fieldset>
+        </details>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

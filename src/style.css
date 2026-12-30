@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  background: #56666b;
+  color: #eef2f2;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 48px;
+  perspective: 1600px;
+  overflow-y: clip; /* a tilted board sticks out a little: no scrollbar for that */
+}
+
+/* One LCD pixel is one CSS pixel; zoom the browser to enlarge the badge. */
+#board {
+  position: relative;
+  width: 648px;
+  height: 738px;
+  flex: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.1s;
+}
+#board:active { cursor: grabbing; }
+#board > svg { display: block; filter: drop-shadow(0 12px 14px #0007); }
+
+#lcd {
+  position: absolute;
+  left: 183px;
+  top: 172px;
+  width: 320px;
+  height: 240px;
+  background: #000;
+  image-rendering: pixelated;
+}
+
+.pcb { fill: #0a0b11; stroke: #8f7d62; stroke-width: 14; stroke-linejoin: round; }
+.copper { fill: none; stroke: #83766f; stroke-width: 9; stroke-linejoin: round; }
+g > .copper[d^='M-24'] { stroke-width: 3; }
+.slot { stroke: #a9a69c; stroke-width: 15; stroke-linecap: round; }
+.package { fill: #3a342e; stroke: #8d8069; stroke-width: 3; }
+.led { fill: #b8a888; }
+.bezel { fill: #05060a; stroke: #d9d5dc; stroke-width: 22; }
+.flex { fill: #a8733a; }
+.glass { fill: #101c3d; }
+.logo { fill: #8b8786; font: italic 900 112px system-ui, sans-serif; text-anchor: middle; letter-spacing: 4px; }
+.script { fill: none; stroke: #b5b0a8; stroke-width: 2; font: italic 56px cursive; text-anchor: middle; }
+.pads { fill: #0a0b11; stroke: #a9a69c; stroke-width: 9; }
+
+#buttons { position: absolute; left: 160px; top: 446px; display: flex; gap: 34px; }
+#buttons button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid #6f6864;
+  border-radius: 11px;
+  background: radial-gradient(circle, #a58a4c 0 7px, #4a4038 8px 10px, #b3a9a4 11px 14px, #7c7471 15px);
+  cursor: pointer;
+  touch-action: none;
+}
+#buttons button.down { filter: brightness(0.65); transform: scale(0.94); }
+
+aside { width: 230px; }
+#stats { margin: 0 0 16px; font-variant-numeric: tabular-nums; min-height: 1.5em; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+dd { margin: 0; }
+kbd { padding: 1px 6px; border-radius: 4px; background: #37444a; font: inherit; }
+fieldset { margin: 24px 0 0; padding: 8px 12px; border: 1px solid #37444a; border-radius: 4px; }
+fieldset input[type='range'] { display: block; width: 100%; }
+
+#sensor:empty { display: none; }
+summary { cursor: pointer; padding: 8px 0; }
+#hardware { margin-top: 16px; }
+#hardware fieldset { margin: 8px 0 16px; }
+
+/* Phones and tablets: src/phone.ts zooms the board until --fit-w x --fit-h fills the screen. That is the board plus a strip
+   beside or below it to scroll the page by, as dragging the board itself tilts it. */
+@media (pointer: coarse) {
+  main { gap: 8px; align-content: center; }
+  #board { --fit-w: 660; --fit-h: 802; transition: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  aside { width: min(376px, 100vw - 32px); padding-bottom: 16px; }
+  #stats { margin: 0; }
+  #sensor { margin: 8px 0 0; }
+  dl { display: none; }
+  #buttons button { position: relative; }
+  #buttons button::after { content: ''; position: absolute; inset: -30px -19px; } /* easier to hit than it looks */
+}
+/* Upright phone: true proportions, but the sides run off the screen to enlarge the LCD; the LEDs move in to stay visible. */
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+  main { overflow: clip; }
+  #board { --fit-w: 448; margin: 0 -100px; }
+  .leds.left { transform: translateX(109px); }
+  .leds.right { transform: translateX(-128px); }
+}
+/* Phone on its side: true proportions, cut above the LCD and below the buttons. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  #board { --fit-w: 700; --fit-h: 356; height: 356px; overflow: hidden; }
+  #board > svg { position: absolute; left: 0; top: -148px; filter: none; }
+  .logo + .copper { display: none; } /* its tip would stick up at the cut */
+  #lcd { top: 24px; }
+  #buttons { top: 298px; }
+}

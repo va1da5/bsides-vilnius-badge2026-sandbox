@@ -1,0 +1,19 @@
+{
+  "name": "bsides2026-badge-games-sandbox",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "phone": "vite build && vite preview --mode phone",
+    "preview": "vite preview",
+    "test": "node --test",
+    "deploy": "pnpm build && wrangler pages deploy --branch main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
+  }
+}
