@@ -4,6 +4,7 @@ import {
 } from '../../badge.ts'
 import { button_hints, leds_all, leds_rainbow } from '../../games.ts'
 import { LCD_H, LCD_W, RGB, bg, fb, hsv, hue, lcd_disc, lcd_fill, lcd_pixel, lcd_restore, lcd_text_big, mix } from '../../lcd.ts'
+import { BTN_EXIT, play_frame, play_ms } from '../../pause.ts'
 import {
   ARM_LEN, BALL_R, CELL, COLS, type Ghost, HOLE_R, type Machine, RING_GAP, ROWS, X0, Y0,
   ball, ball_to_start, fell_into, generate, ghosts, goal, holes, is_wall, machines, move_world, roll, start,
@@ -144,7 +145,7 @@ async function fall_animation() {
   const { x, y } = ball, hole = fell_into
   for (let i = 0; i <= 24; i++) {
     move_world(0.02)
-    draw_scene(badge_ms(), x + ((hole.x - x) * i) / 24, y + ((hole.y - y) * i) / 24, i < 24 ? BALL_R - (i >> 2) : 0)
+    draw_scene(play_ms(), x + ((hole.x - x) * i) / 24, y + ((hole.y - y) * i) / 24, i < 24 ? BALL_R - (i >> 2) : 0)
     leds_all(40 - i, 0, 0)
     await badge_frame()
   }
@@ -156,7 +157,7 @@ async function break_animation() {
   for (let i = 0; i <= 30; i++) {
     lcd_restore(x - 44, top, 89, y + 45 - top)
     move_world(0.02)
-    draw_scene(badge_ms(), x, y, 0)
+    draw_scene(play_ms(), x, y, 0)
     for (let k = 0; k < 14 && i < 30; k++) {
       const far = i * (0.7 + (k % 4) * 0.2), size = 4 - Math.trunc(i / 9), py = Math.trunc(y + far * Math.sin(k * 0.45))
       if (py >= 20) lcd_fill(x + far * Math.cos(k * 0.45), py, size, size, k % 3 ? RGB(220, 230, 255) : RGB(255, 150, 40))
@@ -205,13 +206,13 @@ async function play_level(level: number) {
   // Draw the maze column by column.
   for (let x = 0; x < LCD_W; x += 8) {
     draw_floor(x, 8)
-    if ((await badge_frame()) & BTN_MENU) return false
+    if ((await play_frame()) & BTN_EXIT) return false
   }
 
-  const begin = badge_ms()
+  const begin = play_ms()
   let last = begin, fx = 0, fy = 0 // smoothed tilt
   while (true) {
-    const now = badge_ms()
+    const now = play_ms()
     const dt = Math.min((now - last) / 1000, 0.05)
     last = now
     const tilt = badge_tilt()
@@ -225,8 +226,8 @@ async function play_level(level: number) {
       hud(level, falls, seconds < notice_until ? 'ANGLE SET' : clock(seconds))
       shown_second = seconds
     }
-    const pressed = await badge_frame()
-    if (pressed & BTN_MENU) return false
+    const pressed = await play_frame()
+    if (pressed & BTN_EXIT) return false
     // Holding an arrow for a second makes the current angle "level". A tap must not: thumbs brush the buttons.
     if (pressed) held_from = now
     if (!(badge_buttons() & ~BTN_MENU)) held_from = -1
@@ -244,7 +245,7 @@ async function play_level(level: number) {
       else await break_animation()
       ball_to_start()
       leds_all(...glow)
-      last = badge_ms()
+      last = play_ms()
     }
     if (result === 'won') {
       save_store('tilt-maze', level + 1)

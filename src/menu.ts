@@ -77,6 +77,23 @@ function room_icon(x: number, y: number) {
   for (let i = 0; i < 6; i++) lcd_fill(x + 14 + i, y + 30 + i, 12 - 2 * i, 1, RGB(224, 70, 80))
 }
 
+function hover_icon(x: number, y: number) {
+  const ink = RGB(32, 20, 64)
+  for (let i = 0; i < 24; i++) lcd_fill(x, y + i, 46, 1, mix(RGB(88, 80, 208), RGB(255, 144, 168), i))
+  lcd_disc(x + 36, y + 9, 5, RGB(255, 244, 176))
+  lcd_fill(x, y + 24, 46, 22, RGB(56, 188, 164))
+  for (let i = 0; i < 22; i++) lcd_fill(x + 21 - i, y + 24 + i, 2 * i + 4, 1, RGB(80, 64, 140))
+  lcd_fill(x + 9, y + 39, 28, 3, ink) // shadow
+  for (let i = 0; i < 7; i++) lcd_fill(x + 19 - div(i, 2), y + 18 + i, 8 + 2 * div(i, 2), 1, RGB(56, 88, 176))
+  for (let i = 0; i < 9; i++) lcd_fill(x + 15 - div(i, 3), y + 25 + i, 16 + 2 * div(i, 3), 1, RGB(255, 96, 72))
+  for (const e of [6, 32]) { // engines
+    lcd_fill(x + e, y + 24, 8, 10, RGB(236, 228, 255))
+    lcd_fill(x + e + 3, y + 17, 2, 7, RGB(255, 96, 72))
+    lcd_disc(x + e + 4, y + 29, 3, ink)
+    lcd_disc(x + e + 4, y + 29, 2, RGB(96, 240, 255))
+  }
+}
+
 function test_icon(x: number, y: number) {
   ;[0, 43, 85, 128, 170].forEach((h, i) => lcd_fill(x + i * 9, y + 4 + i * 3, 8, 38 - i * 3, hue(h, 220, 255)))
 }
@@ -92,6 +109,7 @@ export const cards: Record<string, Card> = {
   blackjack: { title: 'BLACKJACK', about: 'Beat the masked jester', icon: blackjack_icon },
   'moon-cave': { title: 'MOON CAVE', about: 'Two thrusters, no brakes', icon: moon_icon },
   'cosy-room': { title: 'COSY ROOM', about: 'Temperature and humidity', icon: room_icon },
+  'hover-havoc': { title: 'HOVER HAVOC', about: 'Armed race, six worlds', icon: hover_icon },
   selftest: { title: 'SELF TEST', about: 'Check the badge hardware', icon: test_icon },
 }
 

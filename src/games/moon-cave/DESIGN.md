@@ -37,7 +37,7 @@ each time; artifacts give points; moving obstacles, enemies and aliens deeper do
 | UP | Fires the **left** thruster: the ship goes up and to the **right**, and leans right |
 | RIGHT | Fires the right thruster: up and to the left |
 | Both | Straight up |
-| MENU | Leaves; a new record is saved first |
+| MENU | In flight held: a bar fills while the game stands still. Let go in the first half (0.5 s): it goes on; in the second: paused until any arrow; at the end (1 s): leaves, after saving a new record (`play_frame()`, `play_ms()`). On the title and the result a click leaves |
 
 UP and RIGHT are the outermost buttons beside MENU, one per thumb. The user asked for this: LEFT and RIGHT are neighbours on the badge and too close.
 LEFT also fires the left thruster, only because the left and right arrows are handier on a keyboard; the port can drop it.

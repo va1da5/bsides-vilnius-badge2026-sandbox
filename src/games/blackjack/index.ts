@@ -1,9 +1,10 @@
 // Blackjack against a masked jester.
 import {
-  BTN_DOWN, BTN_LEFT, BTN_MENU, BTN_RIGHT, BTN_UP, LED_COUNT,
-  badge_buttons, badge_frame, badge_leds, badge_ms, badge_tilt, save_load, save_store,
+  BTN_DOWN, BTN_LEFT, BTN_RIGHT, BTN_UP, LED_COUNT,
+  badge_buttons, badge_leds, badge_tilt, save_load, save_store,
 } from '../../badge.ts'
 import { LCD_H, LCD_W, RGB, hsv, hue, lcd_fill, lcd_restore, lcd_text_big, mix } from '../../lcd.ts'
+import { BTN_EXIT, play_frame, play_ms } from '../../pause.ts'
 import {
   CARD_BACK, CARD_W, GOLD, INK, type Mood, RED, WHITE,
   draw_arm, draw_bubble, draw_card, draw_jester, draw_stack, draw_table, panel, text_shadow,
@@ -176,10 +177,11 @@ function light_up() {
 
 /** Draws and shows one frame, moves the clock. Returns the newly pressed buttons. */
 async function frame(): Promise<number> {
+  if (quit) return 0 // the animations left over end without drawing
   draw()
   light_up()
-  const pressed = await badge_frame()
-  const now = badge_ms()
+  const pressed = await play_frame()
+  const now = play_ms()
   const dt = Math.min(now - last_ms, 60) * (fast ? 4 : 1)
   last_ms = now
   clock += dt
@@ -189,7 +191,7 @@ async function frame(): Promise<number> {
     c.vy += dt * 0.15
   }
   confetti = confetti.filter((c) => c.y < LCD_H)
-  if (pressed & BTN_MENU) quit = true
+  if (pressed & BTN_EXIT) quit = true
   if (busy && pressed) fast = true
   return pressed
 }
@@ -478,7 +480,7 @@ export async function run() {
   quit = fast = betting = false
   busy = true
   clock = 10000 // so that nothing counts as having just happened
-  last_ms = badge_ms()
+  last_ms = play_ms()
   deck = []
   dealer = []
   player = []

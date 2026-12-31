@@ -51,7 +51,7 @@ There is no sound: the hardware notes list no speaker.
 
 ### Buttons
 
-`button_hints()` shows the labels above the real buttons. MENU always leaves.
+`button_hints()` shows the labels above the real buttons. MENU always works, held: a bar fills while the game stands still. Let go in the first half (0.5 s): it goes on; in the second: paused until any arrow; at the end (1 s): leaves (`play_frame()`, `play_ms()`).
 
 | Phase | UP | DOWN | LEFT | RIGHT |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ There is no sound: the hardware notes list no speaker.
 
 ```
 run: reset state, draw_table() into bg, say(hello), wait 1300
-loop until MENU:
+loop until MENU was held to the end:
   chips < 10      -> broke()
   otherwise       -> shuffle() if fewer than 20 cards, place_bet(), round()
 
@@ -77,7 +77,7 @@ round: pay_in(bet) [saves], chips slide to the circle, 4 cards
        -> settle() [saves], restore the undoubled bet, clear_table()
 ```
 
-`quit` is set by MENU inside `frame()`. `progress()` then returns 1, so every animation loop ends by itself, and each step
+`quit` is set by `BTN_EXIT` inside `frame()`, which then does nothing any more: MENU is still down and would open the panel again. `progress()` then returns 1, so every animation loop ends by itself, and each step
 checks `quit` before the next. Keep this: it is the only exit path, and `settle()` must not run after it.
 
 ### Saving
@@ -209,6 +209,6 @@ Whole rounds, played in the simulator with these results. Cards are in the order
 | 1 12 14 6 27 40 2 15 28 0 | 1000 | 200 | hit six times, stand (8 cards, tests the spacing) | 1200 |
 | 10 24 5 49 38 | 10 | 10 | hit, bust, broke | 0, then 100 |
 | 9 13 8 25 | 100 | 10 | none, dealer's blackjack | 90 |
-| 9 24 5 49 | 100 | 10 | MENU during the player's turn | 90 |
+| 9 24 5 49 | 100 | 10 | MENU held during the player's turn | 90 |
 
 A tie has only been checked by the rules tests, not on screen.

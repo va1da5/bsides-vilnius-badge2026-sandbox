@@ -29,7 +29,7 @@ Ghosts (26 + level px/s) and machines (0.6 + 0.02 x level rad/s) stop getting fa
 
 | Button | Action |
 |---|---|
-| MENU | leaves; the reached level is already saved |
+| MENU | in a level held: a bar fills while the game stands still. Let go in the first half (0.5 s): it goes on; in the second: paused until any arrow; at the end (1 s): leaves (`play_frame()`, `play_ms()`); the reached level is already saved. A click leaves the start and `LEVEL CLEAR!` screens |
 | any arrow, held for 1 s | the current angle becomes level ("ANGLE SET"), until the game is left |
 | LEFT / RIGHT at the start | new game / go on. Starting over replaces the saved level only once level 1 is cleared |
 | RIGHT after a level | next |

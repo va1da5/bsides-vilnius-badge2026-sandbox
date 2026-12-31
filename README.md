@@ -26,9 +26,12 @@ It does not play when the address names a game (`#moon-cave`), so saving a file 
 
 Create `src/games/<name>/index.ts` that exports `async function run()`; the menu finds it by itself.
 Its title, one-line description and icon go into `cards` in `src/menu.ts`; without them the menu shows the directory name.
-`src/games/selftest` is the shortest example. Return from `run()` when MENU is pressed.
+`src/games/selftest` is the shortest example. Return from `run()` when `play_frame()` reports `BTN_EXIT`.
 
-Games call the same functions as in the firmware (`src/lcd.ts` is `lcd.h`, `src/badge.ts` is `badge.h`, `src/games.ts` and `src/rnd.ts` are `games.h`). The differences:
+While a game is being played, use `await play_frame()` and `play_ms()` from `src/pause.ts` (a port of `pause.c`) instead of `badge_frame()` and `badge_ms()`:
+holding MENU then pauses the game, or leaves it after a second. On title and result screens, where a click of MENU leaves, use `badge_frame()`.
+
+Games call the same functions as in the firmware (`src/lcd.ts` is `lcd.h`, `src/badge.ts` is `badge.h`, `src/games.ts`, `src/pause.ts` and `src/rnd.ts` are `games.h`). The differences:
 
 - `await badge_frame()` needs the `await`. A loop without it freezes the browser tab.
 - `badge_tilt()` returns `{ right, down }` and always works; on the badge it can fail.

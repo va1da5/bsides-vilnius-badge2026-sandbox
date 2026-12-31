@@ -3,6 +3,7 @@
 import { BTN_DOWN, BTN_LEFT, BTN_MENU, BTN_RIGHT, BTN_UP, badge_frame, badge_ms, save_load, save_store } from '../../badge.ts'
 import { button_hints, leds_all, leds_rainbow } from '../../games.ts'
 import { LCD_H, LCD_W, RGB, fb, hue, lcd_fill, lcd_text_big, mix } from '../../lcd.ts'
+import { BTN_EXIT, play_frame, play_ms } from '../../pause.ts'
 import { seed } from '../../rnd.ts'
 import {
   CARROT, EDGE, FOX_NOTICE, LOOP, type Row, START, WIND_EVERY, b, bridge_lift, bridge_time, clamp, fox_patrol, fox_round, geyser,
@@ -530,9 +531,9 @@ async function play() {
   let queued = 0, after = 0, camera = START
   seed(badge_ms() | 1)
   new_game()
-  let last = badge_ms()
+  let last = play_ms()
   while (after < 1.3) {
-    const t = badge_ms()
+    const t = play_ms()
     const dt = Math.min((t - last) / 1000, 0.1)
     last = t
     if (b.fate) after += dt
@@ -556,9 +557,9 @@ async function play() {
       button_hints(['MENU', 'FWD', 'BACK', 'LEFT', 'RIGHT'], WHITE)
     }
     draw_leds(t)
-    const pressed = await badge_frame()
-    if (pressed & BTN_MENU) return false
-    if (pressed) queued = pressed
+    const pressed = await play_frame()
+    if (pressed & BTN_EXIT) return false
+    if (pressed & ~BTN_MENU) queued = pressed
   }
   const record = score() > best
   if (record) save_store('bunny-run', score())

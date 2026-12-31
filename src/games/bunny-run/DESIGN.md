@@ -14,7 +14,8 @@ Where this file and the code disagree, the code wins. Try it: `pnpm dev`, then o
 ## The game
 
 Hop forward over an endless, random world. One point per new row, five per carrot. One life; the best score is saved.
-UP, DOWN, LEFT, RIGHT hop (0.16 s, one press is remembered during a hop), MENU leaves. The bunny may go back at most 6 rows. After the game RIGHT plays again.
+UP, DOWN, LEFT, RIGHT hop (0.16 s, one press is remembered during a hop), The bunny may go back at most 6 rows. After the game RIGHT plays again and MENU leaves.
+During the game MENU is held: a bar fills while the game stands still. Let go in the first half (0.5 s): it goes on; in the second: paused until any arrow; at the end (1 s): leaves (`play_frame()`, `play_ms()`).
 
 | Row | From | Rule |
 |---|---|---|

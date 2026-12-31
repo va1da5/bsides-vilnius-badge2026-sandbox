@@ -3,6 +3,7 @@ import {
   BTN_LEFT, BTN_MENU, BTN_RIGHT, BTN_UP, LED_COUNT, badge_buttons, badge_frame, badge_leds, badge_ms, save_load, save_store,
 } from '../../badge.ts'
 import { LCD_H, LCD_W, RGB, lcd_disc, lcd_fill, lcd_text_big, mix } from '../../lcd.ts'
+import { BTN_EXIT, play_frame, play_ms } from '../../pause.ts'
 import { EYE_R, HOLD, MAX_HULL, STEP, type Thing, eye_room, g, laser_state, new_game, nozzle, row, step } from './sim.ts'
 
 // The outermost buttons beside MENU, one per thumb. LEFT also works: on a keyboard the left and right arrows are handier.
@@ -396,16 +397,16 @@ async function results(record: boolean) {
 
 /** True when the ship is lost, false when the player leaves. */
 async function play() {
-  let last = badge_ms(), owed = 0
+  let last = play_ms(), owed = 0
   while (g.dead_for < 1.5) {
-    const now = badge_ms()
+    const now = play_ms()
     owed += Math.min(now - last, 100) / 1000
     last = now
     const held = badge_buttons()
     for (; owed >= STEP; owed -= STEP) step((held & LEFT_THRUSTER) !== 0, (held & RIGHT_THRUSTER) !== 0)
     draw()
     draw_leds()
-    if ((await badge_frame()) & BTN_MENU) return false
+    if ((await play_frame()) & BTN_EXIT) return false
   }
   return true
 }
